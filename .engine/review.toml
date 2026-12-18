@@ -1,0 +1,24 @@
+# Changes to these always go to a person, whatever the reviewer thinks:
+# agent rules and project context, decisions and history, the design mocks,
+# the Ivy Page syndication script (its output is committed to main by the
+# deploy job), legal pages, the server config, deployment and CI, and
+# dependencies.
+human_paths = [
+  "AGENTS.md",
+  "CONTEXT.md",
+  "README.md",
+  "LICENSE.md",
+  ".agents/**",
+  "docs/adr/**",
+  "docs/HISTORY.md",
+  "digital_identity_mocks/**",
+  "scripts/sync-ivy-dispatches.js",
+  "src/privacy.njk",
+  "src/terms.njk",
+  "src/.htaccess",
+  ".github/**",
+  ".pa11yci.json",
+  "package.json",
+  "package-lock.json",
+]
+timeout = "20m"

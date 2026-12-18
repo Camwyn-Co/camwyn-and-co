@@ -1,0 +1,18 @@
+# Gates run on the harness's Mac, in a fresh checkout of each candidate.
+# They mirror the deploy workflow's test step (.github/workflows/deploy.yml):
+# npm test builds the site (OG cards, then Eleventy), runs the site
+# integrity checks and the jsdom + axe accessibility and contrast audit.
+# Needs Node 22 on the Mac (CI uses 22). The secret scan is built in.
+
+smoke = ["site"]          # run on engine/main after each landing
+rerun_failures = 1        # a failing gate runs once more on the same tree
+
+[gates.site]
+# npm test regenerates the OG PNGs under src/assets/og in the throwaway
+# checkout; that's expected and never reaches a candidate.
+cmd = "npm ci --no-audit --no-fund && npm test"
+timeout = "15m"
+# pa11y-ci and @axe-core/cli pull Chrome and ChromeDriver on install, but
+# npm test uses neither (the audit is jsdom + axe-core), so skip the
+# downloads.
+env = { PUPPETEER_SKIP_DOWNLOAD = "1", CHROMEDRIVER_SKIP_DOWNLOAD = "true" }
