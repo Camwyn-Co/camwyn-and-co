@@ -1,0 +1,38 @@
+name: 🧪 Test branches on push
+
+# Runs the same install and npm test as the deploy workflow, on every branch except main,
+# so a branch is tested before it is fast-forwarded onto main. Main is tested by deploy.yml.
+on:
+  push:
+    branches-ignore:
+      - main
+
+concurrency:
+  group: test-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: 🧪 Build & Test
+    runs-on: ubuntu-latest
+    steps:
+      - name: 🚚 Get latest code
+        uses: actions/checkout@v6
+
+      - name: ⚙️ Setup Node.js
+        uses: actions/setup-node@v6
+        with:
+          node-version: 22
+          cache: "npm"
+
+      - name: 📦 Install dependencies
+        run: npm ci
+
+      - name: 🧪 Run Accessibility & Contrast Tests
+        run: npm test
