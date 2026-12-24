@@ -239,6 +239,7 @@ function testXmlAndSeo() {
     const robots = fs.readFileSync(robotsPath, 'utf8');
     assert(robots.includes('Sitemap: https://camwyn.com/sitemap.xml'), `robots.txt defines canonical Sitemap location`);
     assert(robots.includes('Disallow: /404.html'), `robots.txt disallows crawler indexing of /404.html`);
+    assert(robots.includes('Content-Signal: search=yes, ai-input=yes, ai-train=no'), `robots.txt states content signals (no AI training)`);
   }
 
   // 3.5 Sitewide HTML SEO Meta Tags & Open Graph PNG Validation
