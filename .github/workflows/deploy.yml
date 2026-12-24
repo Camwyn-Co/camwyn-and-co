@@ -4,12 +4,17 @@ on:
   push:
     branches:
       - main
+    # Only changes that alter the built site deploy. Docs, README, harness goals (.engine/) and
+    # the test-only scripts below don't; the daily schedule and Run workflow still deploy.
     paths:
       - 'src/**'
       - '.eleventy.js'
+      - '.eleventyignore'
       - 'package.json'
       - 'package-lock.json'
       - 'scripts/**'
+      - '!scripts/a11y-audit.js'
+      - '!scripts/site-integrity-test.js'
       - '.github/workflows/deploy.yml'
   schedule:
     - cron: '0 6 * * *' # Daily at 06:00 UTC to automatically publish scheduled drafts
